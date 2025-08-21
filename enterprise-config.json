@@ -1,0 +1,13 @@
+{
+  "security": {
+    "encryption": "AES256",
+    "oauth": true
+  },
+  "performance": {
+    "caching": "Redis",
+    "loadBalancing": "AWS ALB"
+  },
+  "scalability": {
+    "autoScaling": true
+  }
+}

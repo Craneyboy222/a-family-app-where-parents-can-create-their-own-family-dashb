@@ -1,0 +1,1 @@
+ALTER TABLE Users ADD CONSTRAINT chk_user_role CHECK (Role IN ('Parent', 'Child', 'Grandparent')); ALTER TABLE Chores ADD CONSTRAINT chk_chore_status CHECK (Status IN ('Pending', 'Completed'));

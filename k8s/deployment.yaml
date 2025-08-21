@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: family-app
+  namespace: production
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: family-app
+  template:
+    metadata:
+      labels:
+        app: family-app
+    spec:
+      containers:
+      - name: family-app
+        image: family-app:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config
+      volumes:
+      - name: config-volume
+        configMap:
+          name: family-app-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: family-app-service
+  namespace: production
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: family-app

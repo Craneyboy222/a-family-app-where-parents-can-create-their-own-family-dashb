@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: family-app-config
+  namespace: production
+data:
+  DATABASE_URL: "postgres://user:password@rds.amazonaws.com:5432/familydb"
+  FIREBASE_API_KEY: "your-firebase-api-key"
+  S3_BUCKET_NAME: "family-app-media"

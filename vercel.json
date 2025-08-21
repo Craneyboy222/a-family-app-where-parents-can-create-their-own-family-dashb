@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "src/index.ts", "use": "@vercel/node" }
+  ],
+  "env": {
+    "DATABASE_URL": "@
+    "JWT_SECRET": "@jwt_secret"
+  }
+}

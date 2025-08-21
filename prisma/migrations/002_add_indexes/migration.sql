@@ -1,0 +1,1 @@
+CREATE INDEX idx_user_email ON Users(Email); CREATE INDEX idx_family_name ON Families(FamilyName); CREATE INDEX idx_dinner_schedule_family_date ON DinnerSchedule(FamilyID, Date); CREATE INDEX idx_chore_due_date ON Chores(DueDate); CREATE INDEX idx_pocket_money_user_date ON PocketMoney(UserID, Date); CREATE INDEX idx_family_calendar_event_date ON FamilyCalendar(EventDate);

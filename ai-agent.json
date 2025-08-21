@@ -1,0 +1,9 @@
+{
+  "aiCapabilities": [
+    "predictiveAnalytics",
+    "naturalLanguageProcessing"
+  ],
+  "dataPrivacy": {
+    "gdprCompliant": true
+  }
+}

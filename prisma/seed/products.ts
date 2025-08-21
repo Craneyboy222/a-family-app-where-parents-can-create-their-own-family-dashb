@@ -1,0 +1,1 @@
+/* Product seed data - Not applicable for current schema */

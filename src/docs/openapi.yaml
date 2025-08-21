@@ -1,0 +1,71 @@
+openapi: 3.0.0
+info:
+  title: Family App API
+  version: 1.0.0
+  description: API documentation for the Family Application
+  contact:
+    name: Family App Support
+    url: https://example.com/support
+    email: support@example.com
+servers:
+  - url: https://api.example.com
+    description: Production server
+paths:
+  /api/families:
+    get:
+      summary: Retrieve list of families
+      responses:
+        '200':
+          description: A JSON array of families
+        '500':
+          description: Internal server error
+    post:
+      summary: Create a new family
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                FamilyName:
+                  type: string
+                  example: 'The Smith Family'
+      responses:
+        '201':
+          description: Family created
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+  /api/auth/login:
+    post:
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                Email:
+                  type: string
+                  example: 'user@example.com'
+                Password:
+                  type: string
+                  example: 'password123'
+      responses:
+        '200':
+          description: Login successful
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+securitySchemes:
+  OAuth2:
+    type: oauth2
+    flows:
+      authorizationCode:
+        authorizationUrl: https://example.com/auth
+        tokenUrl: https://example.com/token
+        scopes: {}
